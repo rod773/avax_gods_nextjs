@@ -1,0 +1,71 @@
+# Project Prompt: Avax Gods Next.js Clone
+
+## Objective
+Create a complete clone of the Avax Gods Web3 NFT card battle game (https://github.com/rod773/avax_gods) using Next.js, shadcn/ui, and Framer Motion.
+
+## Tech Stack
+- **Framework**: Next.js 16 (App Router, React 19)
+- **Styling**: Tailwind CSS v4 + shadcn/ui (@base-ui/react)
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Database**: Vercel KV (with localStorage fallback for demo/local development)
+- **Package Manager**: Yarn
+- **Language**: TypeScript (strict mode)
+
+## Project Structure Required
+
+### Pages (App Router)
+1. `/` - Redirect to /login
+2. `/login` - Wallet connection (MetaMask/Core via window.ethereum) + demo access button
+3. `/home` - Player registration (name + character selection from 30 characters)
+4. `/create-battle` - Create new battle against Arena Guardian
+5. `/join-battle` - Browse existing demo battles
+6. `/battleground` - Choose battle background (4 options)
+7. `/battle/[battleName]` - Core battle gameplay arena
+
+### Components
+- `Card` - Tilt-animated battle card using Framer Motion (replaces react-parallax-tilt)
+- `CustomButton` - shadcn Button wrapper with arena styling
+- `CustomInput` - shadcn Input wrapper
+- `Alert` - shadcn Alert wrapper
+- `PageHOC` - Page wrapper with header/subheader layout
+- `ActionButton` - Small action button
+- `PlayerInfo` - Health/mana bars + avatar display
+- `GameInfo` - Game rules sidebar with toggle
+- `GameLoad` - Waiting screen with VS layout
+
+### Context & State
+- `GameContext` - React Context managing:
+  - Player state (health, mana, attack, defense, upgrades)
+  - Battle state (active battle, pending battles, battle history)
+  - Wallet connection state
+  - Demo access (sessionStorage)
+  - Battle logic integration
+
+### Libraries
+- `abilities.ts` - Battle logic: damage calculation, ability effects, win conditions
+- `demoAccess.ts` - Session-based demo access control
+- `db.ts` - Vercel KV data layer with localStorage fallback
+- `utils.ts` - cn() class name helper
+- `web3.ts` - Web3 helpers: isEthereum, getChainID, requestAccount, requestBalance, GetParams (wallet/chain/balance + Fuji check), SwitchNetwork (add Fuji chain)
+
+### Assets
+- 30 character images (hotlinked from original GitHub repo)
+- 4 battleground background images
+- Logo, icons, player avatars
+
+## Key Features to Implement
+1. **Wallet Connection**: Connect via window.ethereum (MetaMask, Core, etc.)
+2. **Demo Access**: Session-based access without wallet
+3. **Character Selection**: 30 unique NFT characters with images
+4. **Battle System**: Turn-based combat with 5 abilities per character
+5. **Animations**: Card lunge on attack, clash flash on impact
+6. **Health/Mana Bars**: Color-coded status bars with tooltips
+7. **Upgrade System**: +3 points per win, upgrade max HP/mana/attack
+8. **Battle Tiers**: Increasing difficulty based on wins
+9. **Database**: Vercel KV persistence with localStorage fallback
+
+## Notes
+- The original repo could not be cloned via git in this environment; source files were fetched via GitHub Raw API
+- Web3 smart contract interaction includes wallet connection, balance/chain checks (GetParams), and Fuji network switching (SwitchNetwork) via `src/lib/web3.ts`; contract ABI exposed in `src/contract/index.ts`
+- Build uses Turbopack; cacheComponents and partialPrefetching disabled to support dynamic routes
